@@ -1,6 +1,7 @@
 import fitz
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+
 def process_pdf(file_bytes: bytes) -> list[str]:
     print("opening pdf")
 
