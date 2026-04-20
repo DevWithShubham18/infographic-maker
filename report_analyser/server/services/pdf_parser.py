@@ -2,7 +2,7 @@ import fitz
 import structlog
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-log = structlog.get_logger("pdf-parser")
+log = structlog.get_logger(__name__)
 
 
 def process_pdf(file_bytes: bytes) -> list[str]:
@@ -23,6 +23,6 @@ def process_pdf(file_bytes: bytes) -> list[str]:
     log.info("Splitting the documents")
     chunks = splitter.split_text(text)
 
-    log.info("Chunks extracted", len(chunks))
+    log.info("Chunks extracted", chunks=len(chunks))
 
     return chunks
